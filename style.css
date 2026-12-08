@@ -90,7 +90,7 @@ input,select,textarea,.form-success{scroll-margin-top:calc(var(--header) + 24px)
 .archive-page .archive-intro p{max-width:none}
 /* Text uses an I-beam; every actionable control uses the familiar hand. */
 @media(hover:hover) and (pointer:fine){
- html,body{cursor:url('assets/cursor-crown-light.svg?v=20261113-paracelsus1') 14 14,url('assets/cursor-crown-light.png?v=20261113-paracelsus1') 14 14,crosshair}
+ html,body{cursor:url('assets/cursor-crown-light.svg?v=20261208-catalog1') 14 14,url('assets/cursor-crown-light.png?v=20261208-catalog1') 14 14,crosshair}
  :is(p,h1,h2,h3,h4,h5,h6,li,dt,dd,blockquote,figcaption,label,legend,address,output,span,small,strong,em,b,i,abbr,time,pre,code),:is(p,h1,h2,h3,h4,h5,h6,li,dt,dd,blockquote,figcaption,label,legend,address,output,span,small,strong,em,b,i,abbr,time,pre,code) *{cursor:text}
  a,a *,button,button *,[role=button],[role=button] *,[role=link],[role=link] *,summary,summary *{cursor:pointer!important}
  button:disabled,button:disabled *{cursor:default!important}
@@ -153,3 +153,10 @@ button,[role="button"],[role="link"]{-webkit-tap-highlight-color:transparent}
   .archive-grid .archive-photo-wide{grid-column:1/-1}
 }
 @media(max-width:370px){.archive-grid{gap:10px}}
+
+/* New catalog originals retain their complete frame, including on short screens. */
+.product-media--original{background:transparent;clip-path:none}
+.product-media--original img{object-fit:contain;transform:none!important}
+#product-dialog.product-photos-original .gallery-photo-button{width:min(100%,64svh);height:auto;max-height:none;aspect-ratio:1;background:transparent;margin-inline:auto}
+#product-dialog.product-photos-original .gallery-photo-button img{height:auto}
+#product-dialog.product-photos-original .product-gallery-status{background:transparent}

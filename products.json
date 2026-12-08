@@ -1,5 +1,43 @@
 [
   {
+    "id": "backzip-2026",
+    "name": "Бэкзипы",
+    "displayName": "Бэкзипы",
+    "year": "2026",
+    "yearLabel": "Создан в 2026",
+    "category": "shoes",
+    "price": "95 000 ₽",
+    "description": "Бэкзипы с верхом из натуральной замши с телячьей подкладкой, канвасный штормовый рант, кожаная подошва.",
+    "images": [
+      "assets/catalog-backzip-2026-4950.webp",
+      "assets/catalog-backzip-2026-4951.webp",
+      "assets/catalog-backzip-2026-4948.webp",
+      "assets/catalog-backzip-2026-4957.webp",
+      "assets/catalog-backzip-2026-4952.webp",
+      "assets/catalog-backzip-2026-4959.webp"
+    ],
+    "preserveImageRatio": true
+  },
+  {
+    "id": "confederate-cap-2026",
+    "name": "Конфедератка",
+    "displayName": "Конфедератка",
+    "year": "2026",
+    "yearLabel": "Создан в 2026",
+    "category": "objects",
+    "price": "45 000 ₽",
+    "description": "Конфедератка — разновидность головного убора, получившая своё название из-за активного использования в армии Конфедеративных Штатов Америки (южных штатов, воевавших против Севера в Гражданской войне 1861–1865 годов).\n\nСами кепи были заимствованы из французской военной формы XIX века и, несмотря на устоявшееся название, получили распространение в армиях обеих сторон конфликта.\n\nОсновной материал изделия — белая замша, подкладка выполнена из комбинации хлопковой ткани и канваса.\n\nАсимметричная система фиксации верха помогает сохранять приплюснутую форму, не позволяя головному убору встать колом. С обратной стороны расположен хлястик с кольцом, чтобы изделие можно было повесить на крючок.\n\nФурнитура из мельхиора выкована вручную.",
+    "images": [
+      "assets/catalog-confederate-cap-2026-5045.webp",
+      "assets/catalog-confederate-cap-2026-5042.webp",
+      "assets/catalog-confederate-cap-2026-5038.webp",
+      "assets/catalog-confederate-cap-2026-5043.webp",
+      "assets/catalog-confederate-cap-2026-5037.webp",
+      "assets/catalog-confederate-cap-2026-5048.webp"
+    ],
+    "preserveImageRatio": true
+  },
+  {
     "id": "zip-2026",
     "name": "Высокие ботинки с молнией спереди",
     "year": "2026",

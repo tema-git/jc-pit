@@ -246,3 +246,13 @@ The screenshot showed the older archive document without the hero. The current s
 - Local screenshot: qa/paracelsus-430-20261113.png, excluded from publication. No form submission or video changes.
 - Code commit: 4b2b8e0. Resource version: 20261113-paracelsus1. GitHub main push succeeded; Bunny workflow dispatched. Public verification after deployment is intentionally skipped at the user's request.
 - Deployment receipts: 11 public files extracted under hjcpit.com/public_html on Sprinthost (completed toast); 9 root files and 2 cursor assets uploaded to hjcpit-web, each 100%; hjcpitweb purge succeeded. Bunny dispatch: 43472937533. Provider receipt screenshot: qa/paracelsus-publish-receipt-20261113.png. No public-site requests or workflow polling after release.
+
+## 08.12.2026 — Бэкзипы и Конфедератка
+
+- Из двух новых папок Яндекс Диска получены все 12 оригиналов; SHA-256 каждого совпал с данными источника. Добавлены две карточки с переданными текстами: «Бэкзипы», Обувь, 2026, 95 000 ₽; «Конфедератка», Прочее, 2026, 45 000 ₽. Обе новые карточки стоят первыми в соответствующих рядах.
+- У каждой модели 6 кадров в порядке со скриншотов. Пятый ракурс кепки на Диске называется IMG_5037_SnapseedCopy.heic; визуально сопоставлен с пятым изображением IMG_5074 на скриншоте. Исходники и карта соответствия сохранены в ignored materials/yandex-refresh-20261208.
+- Крупные фото WebP 1800×1800 и четыре адаптивных превью 800×800, с преобразованием исходного цветового профиля в sRGB. Сохранены все края оригиналов. У новых карточек нет увеличения с обрезкой, галерея сохраняет квадратный кадр и прозрачный фон. Прежние модели сохраняют свой режим галереи.
+- CUA Chrome: на десктопе пройдены 12 кадров, на 320×740, 390×844 и 430×932 — обе галереи по 6 кадров, всего 36 мобильных переключений. Все фото декодировались, порядок совпал, ratio=1, страница и диалоги без горизонтального переполнения; цены, год и описания проверены. Это изменение размеров браузера, не физические телефоны.
+- Проверены открытие клавиатурой, переключение нажатием фотографии, обратная стрелка, Escape и переход «Обсудить модель». После завершения плавной прокрутки заголовок формы расположен на 24 px ниже шапки. Старые «Мюли» открываются без нового режима; журнал браузера без ошибок и предупреждений. Отчёт и снимки: qa/catalog-20261208/.
+- python3 scripts/check-site.py: 6 страниц, 147 архивных фото, 579 публичных файлов. Синтаксис всех четырёх JS и двух PHP-файлов проверен; существующие проверки клиента/сервера формы прошли. Сервер формы и его настройки не менялись; реальных писем не отправлялось. Версия ресурсов 20261208-catalog1.
+- Публикация: ожидает завершения.

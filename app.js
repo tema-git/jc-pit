@@ -124,7 +124,7 @@
       if (!crown.hidden) crown.style.transform = `translate3d(${pointer.x - 14}px,${pointer.y - 14}px,0)`;
     };
     crown.addEventListener('load', () => { ready = true; sync(); }, { once: true });
-    crown.src = 'assets/cursor-crown-light.svg?v=20261113-paracelsus1';
+    crown.src = 'assets/cursor-crown-light.svg?v=20261208-catalog1';
     document.body.append(crown);
     document.addEventListener('pointermove', (event) => {
       if (event.pointerType !== 'mouse') return hide();
@@ -651,6 +651,7 @@
       if (!product) throw new Error(`Product unavailable: ${id}`);
       if (!dialog) throw new Error('Product dialog unavailable');
       currentProduct = product;
+      dialog.classList.toggle('product-photos-original', product.preserveImageRatio === true);
       requestedProductImage = 0;
       displayedProductImage = -1;
       resetProductPhotoNavigation();
