@@ -8,6 +8,9 @@ const { chromium } = require('playwright');
 const base = new URL(process.env.JC_PIT_BASE_URL || 'http://127.0.0.1:8765/');
 assert.ok(['127.0.0.1', 'localhost'].includes(base.hostname), 'Smoke tests need a local server');
 const catalog = JSON.parse(readFileSync(join(__dirname, '../products.json'), 'utf8'));
+const releaseVersion = readFileSync(join(__dirname, '../index.html'), 'utf8')
+  .match(/src="app\.js\?v=([^"]+)"/)?.[1];
+assert.match(releaseVersion || '', /^\d{8}-[a-z0-9-]+$/i, 'Entry page has a versioned app bundle');
 const multiPhotoProducts = (Array.isArray(catalog) ? catalog : catalog.products)
   .filter((product) => product.images.length > 1)
   .map((product) => product.id);
@@ -168,7 +171,7 @@ async function testEntryAndChoice(page, activate, layout) {
     else await card.click({ position });
     await page.waitForURL(url => url.pathname.endsWith('/' + path));
     if (path === 'archive.html') {
-      assert.equal(new URL(page.url()).searchParams.get('v'), '20261113-paracelsus1', 'Archive navigation bypasses older cached HTML');
+      assert.equal(new URL(page.url()).searchParams.get('v'), releaseVersion, 'Archive navigation uses the current release to bypass older cached HTML');
       await decodedImage(page, '.archive-hero img', 'assets/forest-stump.webp');
       const hero = await page.locator('.archive-hero').boundingBox();
       assert.ok(hero.height > page.viewportSize().height * .65, 'Archive starts with a full photo hero');
