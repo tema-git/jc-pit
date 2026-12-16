@@ -25,6 +25,7 @@ jobs:
           node --check metal-selection.js
           node --check warm-choice.js
           node --check assets/winter/winter.js
+          node --check assets/winter/mark.js
           node --check form.js
       - name: Check form validation, consent and duplicate protection
         run: |

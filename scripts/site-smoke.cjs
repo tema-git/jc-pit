@@ -157,6 +157,16 @@ async function testEntryAndChoice(page, activate, layout) {
   else await page.locator('.dive-in').press('Enter');
   await page.waitForURL('**/choice.html');
   assert.equal(await page.locator('.choice-card h2 svg').count(), 0);
+  if (await page.locator('script[src*="winter/mark.js"]').count()) {
+    const logo = page.getByRole('button', { name: /Стряхнуть снег/ });
+    await activate(logo);
+    await page.locator('.choice-mark.is-gathering canvas').waitFor({ state: 'visible' });
+    await logo.press('Enter');
+    assert.equal(await logo.locator('canvas').count(), 1, 'Repeat activation must reuse a single snow layer');
+    assert.equal(await page.locator('.snow-spray').count(), 0, 'No flying snow with reduced motion');
+    assert.equal(await page.locator('header .brand').getAttribute('role'), 'link');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
   for (const [index, path] of [[0, 'catalog.html'], [1, 'archive.html']]) {
     if (index) await load(page, 'choice.html');
     const card = page.locator('.choice-card').nth(index);

@@ -62,8 +62,8 @@
 
   addLights(intro || document.querySelector('.footer'));
 
-  if (navigator.connection?.saveData) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce), (prefers-reduced-data: reduce), (forced-colors: active)');
+  if (navigator.connection?.saveData) return;
   const canvas = document.createElement('canvas');
   canvas.className = 'winter-snow';
   canvas.setAttribute('aria-hidden', 'true');
@@ -72,27 +72,29 @@
   // CSS reserves the header and paints this fixed layer behind the page content.
   document.body.append(canvas);
 
-  function flakeSprite(soft) {
+  function flakeSprite() {
     const dot = document.createElement('canvas');
     dot.width = dot.height = 32;
     const brush = dot.getContext('2d');
     const light = brush.createRadialGradient(16, 16, 0, 16, 16, 16);
-    light.addColorStop(0, '#fff');
-    light.addColorStop(soft ? .24 : .58, soft ? '#f7fbffc0' : '#fafcffed');
-    light.addColorStop(1, '#eef6ff00');
+    // Smooth the centre and rim so subpixel motion doesn't pulse on dark backgrounds.
+    for (let i = 0; i <= 16; i++) {
+      const t = i / 16;
+      const a = 1 - t ** 3 * (10 - 15 * t + 6 * t * t);
+      light.addColorStop(t, `rgba(246,250,255,${a})`);
+    }
     brush.fillStyle = light;
     brush.fillRect(0, 0, 32, 32);
     return dot;
   }
 
-  const sharp = flakeSprite(false);
-  const soft = flakeSprite(true);
+  const sprite = flakeSprite();
   let flakes = [];
   let width = 0, height = 0, time = 0, previous = 0, frame = 0;
 
   function draw(now) {
     frame = requestAnimationFrame(draw);
-    if (now - previous < 1000 / 30 - 1) return;
+    if (now - previous < 1000 / 60 - 1) return;
     const dt = Math.min((now - previous) / 1000, .06);
     previous = now;
     time += dt;
@@ -101,12 +103,12 @@
     for (const flake of flakes) {
       flake.y += dt * flake.speed;
       flake.x += dt * (wind + 4 + Math.sin(time * flake.sway + flake.phase) * 9) * flake.depth;
-      if (flake.y > height + 6) flake.y -= height + 12;
-      if (flake.x > width + 6) flake.x -= width + 12;
-      if (flake.x < -6) flake.x += width + 12;
-      context.globalAlpha = flake.alpha;
       const radius = flake.radius;
-      context.drawImage(flake.sprite, flake.x - radius, flake.y - radius, radius * 2, radius * 2);
+      if (flake.y > height + radius) flake.y -= height + 2 * radius;
+      if (flake.x > width + radius) flake.x -= width + 2 * radius;
+      if (flake.x < -radius) flake.x += width + 2 * radius;
+      context.globalAlpha = flake.alpha;
+      context.drawImage(sprite, flake.x - radius, flake.y - radius, radius * 2, radius * 2);
     }
   }
 
@@ -142,11 +144,16 @@
       return {
         x: (i + Math.random()) / count * width, y: Math.random() * height,
         depth: .43 + depth, phase: Math.random() * Math.PI * 2, sway: .7 + Math.random(),
-        speed: (close ? 42 : 12) + depth * 29, sprite: close ? soft : sharp,
-        radius: (close ? 3.4 : .86) + depth ** 2 * 1.65,
-        alpha: (close ? .49 : .4 + depth * .53) * (intro ? .76 : 1),
+        speed: (close ? 42 : 12) + depth * 29,
+        size: (close ? 4.4 : 1.95) + depth ** 2 * 1.75,
+        opacity: (close ? .32 : .34 + depth * .54) * (intro ? .76 : 1),
       };
     });
+    // Keep the smallest flakes spread across several backing pixels, even on large screens.
+    for (const flake of flakes) {
+      flake.radius = Math.max(3 / scale, flake.size);
+      flake.alpha = flake.opacity * (flake.size / flake.radius) ** 1.6;
+    }
     update();
   }).observe(canvas);
   document.addEventListener('visibilitychange', update);

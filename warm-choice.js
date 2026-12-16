@@ -27,6 +27,7 @@
     'app.js',
     'metal-selection.js',
     'assets/winter/winter.js',
+    'assets/winter/mark.js',
     'assets/fonts/source-code-pro-variable.woff2',
     'assets/brand-mark-cropped.png',
     'assets/forest-flowers.webp',
@@ -84,7 +85,7 @@
         }
       } catch { /* An invalid hint must never affect the landing page. */ }
     }
-    return Array.from(found).slice(0, 8);
+    return Array.from(found).slice(0, assets.size);
   }
 
   async function read(url, documentRequest = false) {
