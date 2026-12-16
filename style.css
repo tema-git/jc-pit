@@ -21,7 +21,7 @@
 @media(max-height:500px) and (orientation:landscape){.portal,.page-hero{min-height:650px}.header{--header:64px}.choice-intro{padding-top:110px}.dive-in{margin-top:60px}.dialog-media>img{max-height:none}}
 @media(prefers-reduced-motion:reduce){html,.carousel-track{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.portal-media video,.scene-media img,.choice-image img,.choice-mark,.product-media img,.study-image-wrap img,.page-hero h1{transform:none!important}.product-media,.study-image-wrap{clip-path:none}.scene-light{display:none}}
 /* The supplied monochrome mark has a white raster ground. */
-.svg-filters{position:absolute;pointer-events:none;overflow:hidden}.brand img,.choice-mark{filter:url(#brand-ink)}.choice-mark{height:auto}
+.svg-filters{position:absolute;pointer-events:none;overflow:hidden}.brand img,img.choice-mark,.choice-mark img{filter:url(#brand-ink)}.choice-mark{height:auto}
 @media(prefers-reduced-motion:reduce){.footer::before,.order-section::before,.contacts::before{transform:none;opacity:.2}}
 input,select,textarea,.form-success{scroll-margin-top:calc(var(--header) + 24px)}
 /* Keep the gallery controls steady while the next photo decodes. */
@@ -90,7 +90,7 @@ input,select,textarea,.form-success{scroll-margin-top:calc(var(--header) + 24px)
 .archive-page .archive-intro p{max-width:none}
 /* Text uses an I-beam; every actionable control uses the familiar hand. */
 @media(hover:hover) and (pointer:fine){
- html,body{cursor:url('assets/cursor-crown-light.svg?v=20261208-catalog1') 14 14,url('assets/cursor-crown-light.png?v=20261208-catalog1') 14 14,crosshair}
+ html,body{cursor:url('assets/cursor-crown-light.svg?v=20261216-winter1') 14 14,url('assets/cursor-crown-light.png?v=20261216-winter1') 14 14,crosshair}
  :is(p,h1,h2,h3,h4,h5,h6,li,dt,dd,blockquote,figcaption,label,legend,address,output,span,small,strong,em,b,i,abbr,time,pre,code),:is(p,h1,h2,h3,h4,h5,h6,li,dt,dd,blockquote,figcaption,label,legend,address,output,span,small,strong,em,b,i,abbr,time,pre,code) *{cursor:text}
  a,a *,button,button *,[role=button],[role=button] *,[role=link],[role=link] *,summary,summary *{cursor:pointer!important}
  button:disabled,button:disabled *{cursor:default!important}
@@ -153,6 +153,7 @@ button,[role="button"],[role="link"]{-webkit-tap-highlight-color:transparent}
   .archive-grid .archive-photo-wide{grid-column:1/-1}
 }
 @media(max-width:370px){.archive-grid{gap:10px}}
+@media(max-width:328px){.contact-links a[href^="mailto:"]:not(.button){letter-spacing:-.25px}}
 
 /* New catalog originals retain their complete frame, including on short screens. */
 .product-media--original{background:transparent;clip-path:none}
@@ -160,3 +161,78 @@ button,[role="button"],[role="link"]{-webkit-tap-highlight-color:transparent}
 #product-dialog.product-photos-original .gallery-photo-button{width:min(100%,64svh);height:auto;max-height:none;aspect-ratio:1;background:transparent;margin-inline:auto}
 #product-dialog.product-photos-original .gallery-photo-button img{height:auto}
 #product-dialog.product-photos-original .product-gallery-status{background:transparent}
+
+/* HJC Pit — winter. The film and its header keep their original appearance. */
+/* Keep the snow in the same coordinate system as the calligraphy. */
+body:not(.entry-page) .brand, .choice-mark { position: relative }
+body:not(.entry-page) .header-compact .brand { opacity: 1 }
+body:not(.entry-page) .brand img { opacity: .83 }
+.choice-mark { max-width: 100% }
+body:not(.entry-page) .brand::after, .choice-mark::after {
+  content: "";
+  position: absolute;
+  inset: -9.67742% 0 0;
+  background: url("assets/winter/snowcaps.svg") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.winter-snow, .winter-lights {
+  position: absolute;
+  display: block;
+  left: 0;
+  top: 0;
+  width: 100%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.winter-snow { height: 100%; z-index: -1 }
+.choice-intro { isolation: isolate }
+.choice-intro .winter-snow { height: min(330px, calc(165px + 19vw)) }
+.choice-intro .winter-lights { top: calc(var(--header) - 10px) }
+.winter-lights { height: 74px; overflow: hidden }
+.winter-lights .bulb {
+  animation: winter-glimmer 5.7s ease-in-out infinite;
+  animation-play-state: paused;
+}
+.is-visible > .winter-lights .bulb { animation-play-state: running }
+@keyframes winter-glimmer {
+  0%, 100% { opacity: .84 }
+  36% { opacity: .51 }
+  69% { opacity: 1 }
+}
+
+.footer {
+  --bank-height: clamp(58px, 8.4vw, 140px);
+  padding-bottom: calc(var(--bank-height) + 14px + env(safe-area-inset-bottom, 0px));
+}
+.footer::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--bank-height);
+  background: url("assets/winter/drifts.svg") center bottom / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.footer:has(.winter-lights) {
+  border-top-color: transparent;
+  padding-top: 62px;
+}
+.footer:has(.winter-lights)::before { display: none }
+.footer .winter-lights { top: -16px }
+
+@media (max-width: 700px) {
+  .choice-intro .winter-lights { top: calc(var(--header) - 3px) }
+  .footer:has(.winter-lights) { padding-top: 45px }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .choice-intro .winter-lights { top: 54px }
+}
+@media (prefers-reduced-motion: reduce), (prefers-reduced-data: reduce) {
+  .winter-snow { display: none }
+  .winter-lights .bulb { animation: none }
+}
+@media print, (forced-colors: active) {
+  body:not(.entry-page) .brand::after, .choice-mark::after, .footer::after,
+  .winter-snow, .winter-lights { display: none }
+}

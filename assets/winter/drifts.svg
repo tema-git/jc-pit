@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 128" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="haze" x1=".5" y1="0" x2=".5" y2="1">
+      <stop stop-color="#c1cbd6" stop-opacity=".6"/>
+      <stop offset=".4" stop-color="#515c69" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#151820"/>
+    </linearGradient>
+    <linearGradient id="slope" x1=".5" y1="0" x2=".47" y2=".94">
+      <stop stop-color="#fff"/>
+      <stop offset=".1" stop-color="#eff3f7"/>
+      <stop offset=".5" stop-color="#b0bdc9"/>
+      <stop offset="1" stop-color="#48515e"/>
+    </linearGradient>
+    <linearGradient id="front" x1=".46" y1="0" x2=".5" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".27" stop-color="#e6ecf1"/>
+      <stop offset=".75" stop-color="#bbc6d1"/>
+      <stop offset="1" stop-color="#9da9b5"/>
+    </linearGradient>
+    <linearGradient id="lip" x1="0" y1=".5" x2="1" y2=".5">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".52" stop-color="#fff" stop-opacity=".98"/>
+      <stop offset="1" stop-color="#e8f1fa" stop-opacity="0"/>
+    </linearGradient>
+    <path id="edge" d="M-1 30Q24 24 43 29C82 31 94 45 149 49C192 51 221 64 261 72C310 84 354 82 408 79C457 77 487 83 518 89C596 105 639 100 708 95C809 86 861 86 930 74C975 66 1001 63 1047 67C1124 76 1157 69 1200 58C1261 43 1286 28 1328 27C1360 27 1402 41 1441 37V130H-1Z"/>
+    <path id="bank" d="M-1 70C31 75 54 76 99 71Q156 63 193 70C245 78 262 92 330 94Q386 93 427 94C504 97 566 116 621 115C720 113 778 93 844 95C928 97 951 108 1030 103C1125 98 1160 71 1226 69C1295 67 1356 89 1441 48V130H-1Z"/>
+    <filter id="powder" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence baseFrequency=".72" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <clipPath id="surface"><use href="#edge"/></clipPath>
+    <path id="ice" d="M0-4Q.4-.4 4 0Q.4.4 0 4Q-.4.4-4 0Q-.4-.4 0-4" fill="#fff"/>
+  </defs>
+  <path fill="url(#haze)" d="M0 55C109 64 164 41 242 53Q305 65 339 66T430 72C571 75 565 116 790 82C845 74 873 81 927 77C1057 72 1084 38 1208 50C1319 61 1329 29 1440 19V128H0Z"/>
+  <use href="#edge" fill="url(#slope)"/>
+  <path fill="#f9fbff" opacity=".66" d="M0 30Q24 24 43 29C82 31 94 45 149 49C192 51 221 64 261 72C195 64 182 55 140 53C80 52 60 28 0 35ZM1151 69C1224 54 1284 28 1328 27C1360 27 1402 41 1441 37V43C1377 43 1352 24 1306 36C1250 49 1214 65 1151 69Z"/>
+  <path fill="url(#lip)" d="M-1 41C68 29 103 71 244 81C141 83 56 44-1 59ZM275 85C353 79 404 74 467 86C410 80 340 95 275 85ZM845 87C927 79 980 53 1061 70C1138 85 1166 70 1227 56C1169 84 1094 99 1033 85C952 67 948 86 845 87ZM1149 98C1215 50 1287 65 1339 37Q1315 54 1262 65T1149 98Z"/>
+  <use href="#bank" fill="url(#front)"/>
+  <path fill="url(#lip)" d="M0 70C89 87 135 40 263 86C123 54 108 96 0 79ZM225 81Q294 100 376 94T544 108Q402 97 338 103T225 81ZM698 108C827 78 941 110 1054 101Q942 116 866 103T698 108ZM1106 89C1271 30 1276 119 1440 48V54Q1374 90 1313 81C1236 71 1191 72 1106 89Z"/>
+  <path fill="#f9fbff" opacity=".65" d="M0 93C128 66 135 108 308 121Q216 123 119 104C62 94 38 97 0 106ZM1000 120C1140 128 1191 95 1272 96C1342 100 1396 90 1440 77V95Q1390 90 1322 104C1221 96 1186 126 1000 120Z"/>
+  <g clip-path="url(#surface)" opacity=".22">
+    <rect width="1440" height="128" filter="url(#powder)"/>
+  </g>
+  <g fill="#fff" opacity=".85">
+    <use href="#ice" x="58" y="32"/><use href="#ice" x="194" y="72"/>
+    <use href="#ice" x="443" y="81"/><use href="#ice" x="841" y="96"/>
+    <use href="#ice" x="1194" y="61"/><use href="#ice" x="1338" y="27"/>
+    <circle cx="38" cy="21" r="1.3"/><circle cx="62" cy="14" r=".8"/>
+    <circle cx="79" cy="27" r="1.4"/><circle cx="148" cy="39" r=".8"/>
+    <circle cx="304" cy="59" r="1.1"/><circle cx="469" cy="72" r="1.2"/>
+    <circle cx="887" cy="66" r=".9"/><circle cx="1038" cy="45" r="1.1"/>
+    <circle cx="1230" cy="39" r="1.5"/><circle cx="1242" cy="28" r=".7"/>
+    <circle cx="1313" cy="20" r="1"/><circle cx="1328" cy="10" r="1.5"/>
+    <circle cx="1407" cy="19" r=".8"/>
+  </g>
+</svg>

@@ -26,6 +26,7 @@
     'style.css',
     'app.js',
     'metal-selection.js',
+    'assets/winter/winter.js',
     'assets/fonts/source-code-pro-variable.woff2',
     'assets/brand-mark-cropped.png',
     'assets/forest-flowers.webp',
