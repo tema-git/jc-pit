@@ -90,7 +90,7 @@ input,select,textarea,.form-success{scroll-margin-top:calc(var(--header) + 24px)
 .archive-page .archive-intro p{max-width:none}
 /* Text uses an I-beam; every actionable control uses the familiar hand. */
 @media(hover:hover) and (pointer:fine){
- html,body{cursor:url('assets/cursor-crown-light.svg?v=20261216-winter1') 14 14,url('assets/cursor-crown-light.png?v=20261216-winter1') 14 14,crosshair}
+ html,body{cursor:url('assets/cursor-crown-light.svg?v=20261216-winter2') 14 14,url('assets/cursor-crown-light.png?v=20261216-winter2') 14 14,crosshair}
  :is(p,h1,h2,h3,h4,h5,h6,li,dt,dd,blockquote,figcaption,label,legend,address,output,span,small,strong,em,b,i,abbr,time,pre,code),:is(p,h1,h2,h3,h4,h5,h6,li,dt,dd,blockquote,figcaption,label,legend,address,output,span,small,strong,em,b,i,abbr,time,pre,code) *{cursor:text}
  a,a *,button,button *,[role=button],[role=button] *,[role=link],[role=link] *,summary,summary *{cursor:pointer!important}
  button:disabled,button:disabled *{cursor:default!important}
@@ -186,9 +186,12 @@ body:not(.entry-page) .brand::after, .choice-mark::after {
   user-select: none;
   -webkit-user-select: none;
 }
-.winter-snow { height: 100%; z-index: -1 }
-.choice-intro { isolation: isolate }
-.choice-intro .winter-snow { height: min(330px, calc(165px + 19vw)) }
+.winter-snow {
+  position: fixed;
+  height: 100%;
+  height: 100lvh; /* Keep the same field as mobile browser controls slide away. */
+  z-index: 31;
+}
 .choice-intro .winter-lights { top: calc(var(--header) - 10px) }
 .winter-lights { height: 74px; overflow: hidden }
 .winter-lights .bulb {
@@ -203,7 +206,7 @@ body:not(.entry-page) .brand::after, .choice-mark::after {
 }
 
 .footer {
-  --bank-height: clamp(58px, 8.4vw, 140px);
+  --bank-height: clamp(34px, 5vw, 84px);
   padding-bottom: calc(var(--bank-height) + 14px + env(safe-area-inset-bottom, 0px));
 }
 .footer::after {
@@ -211,7 +214,7 @@ body:not(.entry-page) .brand::after, .choice-mark::after {
   position: absolute;
   inset: auto 0 0;
   height: var(--bank-height);
-  background: url("assets/winter/drifts.svg") center bottom / 100% 100% no-repeat;
+  background: url("assets/winter/drifts.svg?v=20261216-winter2") center bottom / 100% 100% no-repeat;
   pointer-events: none;
 }
 .footer:has(.winter-lights) {

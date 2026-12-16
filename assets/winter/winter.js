@@ -2,8 +2,7 @@
   'use strict';
 
   const intro = document.querySelector('.choice-intro');
-  const scene = intro || document.querySelector('.page-hero');
-  if (!scene || !('ResizeObserver' in window)) return;
+  if ((!intro && !document.querySelector('.page-hero')) || !('ResizeObserver' in window)) return;
 
   // Hang the lamps on the same parabolas as the wire, in CSS pixels.
   function addLights(parent) {
@@ -62,14 +61,15 @@
 
   addLights(intro || document.querySelector('.footer'));
 
-  if (!('IntersectionObserver' in window) || navigator.connection?.saveData) return;
+  if (navigator.connection?.saveData) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce), (prefers-reduced-data: reduce), (forced-colors: active)');
   const canvas = document.createElement('canvas');
   canvas.className = 'winter-snow';
   canvas.setAttribute('aria-hidden', 'true');
   const context = canvas.getContext('2d');
   if (!context) return;
-  scene.append(canvas);
+  // One viewport-sized layer, even on the long archive. Native dialogs stay above it.
+  document.body.append(canvas);
 
   function flakeSprite(soft) {
     const dot = document.createElement('canvas');
@@ -88,7 +88,6 @@
   const soft = flakeSprite(true);
   let flakes = [];
   let width = 0, height = 0, time = 0, previous = 0, frame = 0;
-  let visible = false;
 
   function draw(now) {
     frame = requestAnimationFrame(draw);
@@ -104,15 +103,14 @@
       if (flake.y > height + 6) flake.y -= height + 12;
       if (flake.x > width + 6) flake.x -= width + 12;
       if (flake.x < -6) flake.x += width + 12;
-      const edge = Math.max(0, Math.min(1, (1 - flake.y / height) * (intro ? 3 : 5)));
-      context.globalAlpha = edge * flake.alpha;
+      context.globalAlpha = flake.alpha;
       const radius = flake.radius;
       context.drawImage(flake.sprite, flake.x - radius, flake.y - radius, radius * 2, radius * 2);
     }
   }
 
   function update() {
-    const run = visible && width && height && !reduced.matches && !document.hidden;
+    const run = width && height && !reduced.matches && !document.hidden;
     if (run && !frame) {
       previous = 0;
       frame = requestAnimationFrame(draw);
@@ -123,6 +121,7 @@
   }
 
   new ResizeObserver(([entry]) => {
+    const oldWidth = width, oldHeight = height;
     ({ width, height } = entry.contentRect);
     if (!width || !height) return update();
     const scale = Math.min(devicePixelRatio || 1, 2, Math.sqrt(1600000 / (width * height)));
@@ -131,6 +130,12 @@
     context.setTransform(scale, 0, 0, scale, 0, 0);
     const count = Math.max(14, Math.min(155, Math.round(width * height / (intro ? 8700 : 8000))));
     flakes = Array.from({ length: count }, (_, i) => {
+      const flake = flakes[i];
+      if (flake && oldWidth && oldHeight) {
+        flake.x *= width / oldWidth;
+        flake.y *= height / oldHeight;
+        return flake;
+      }
       const depth = Math.random();
       const close = i % 11 === 3;
       return {
@@ -141,10 +146,6 @@
         alpha: (close ? .49 : .4 + depth * .53) * (intro ? .76 : 1),
       };
     });
-    update();
-  }).observe(canvas);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
     update();
   }).observe(canvas);
   document.addEventListener('visibilitychange', update);
