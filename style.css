@@ -18,7 +18,7 @@
 @media(max-width:1000px){.menu-toggle{display:block}.header nav{display:none;position:absolute;top:var(--header);left:0;right:0;flex-direction:column;align-items:stretch;background:#080808;padding:14px 24px 26px;gap:0;border-bottom:1px solid #555;max-height:calc(100svh - var(--header));overflow:auto}.header nav.is-open{display:flex}.header nav :is(a,.route-button){font-size:18px;padding:14px 0}.header nav :is(a,.route-button)::after{display:none}.menu-open{background:#080808}.header-compact .header-actions .menu-toggle{display:none}.choice-grid{gap:24px}.choice-content{padding:42px 25px}.choice-content h2{font-size:28px;letter-spacing:6px}.choice-card{min-height:820px}.carousel-card{flex-basis:340px}.dialog-layout{gap:28px}.dialog-info h2{font-size:26px}}
 @media(max-width:700px){:root{--gutter:22px;--header:70px}.header{padding:10px 18px;gap:12px}.header .brand{flex-basis:142px;min-width:0}.brand img{width:142px}.header-actions{gap:10px}.button-contact{min-width:0;padding:10px 13px;min-height:44px;gap:7px}.button-contact .arrow{font-size:20px}.header nav{padding-inline:22px}.header-compact .brand{flex-basis:150px}.header-compact .brand img{width:150px}.portal-media video{object-position:50% 50%}.dive-in{padding:13px 18px 16px 26px;border-width:1px;margin-top:40px}.dive-in-title{font-size:clamp(40px,11vw,68px);letter-spacing:8px}.choice-intro{padding:125px var(--gutter) 36px}.choice-mark{width:min(440px,92vw);margin-bottom:42px}.about-text{font-size:18px;line-height:1.65}.about-text br{display:none}.choice-grid{grid-template-columns:1fr;gap:28px;margin-bottom:70px}.choice-card{min-height:650px}.choice-content{padding:48px 30px}.choice-content h2{font-size:32px;letter-spacing:9px;margin-bottom:28px}.choice-content p{font-size:18px;margin-bottom:24px}.page-hero h1{font-size:27px;letter-spacing:9px;padding-left:9px}.hero-down{bottom:35px;font-size:16px}.catalog-section{padding:48px 0}.section-heading{align-items:flex-start;gap:24px;margin-bottom:28px;flex-direction:column}.section-heading h2,h2{font-size:34px;letter-spacing:2px}.carousel-controls{width:100%;justify-content:space-between;gap:16px}.carousel-controls button{font-size:16px}.carousel-card{flex-basis:min(82vw,360px)}.carousel-track{gap:22px;padding-bottom:20px}.card-copy{padding-top:18px}.card-copy p{font-size:18px}.card-copy p:first-child{min-height:56px}.card-actions{gap:8px;margin-top:20px}.card-actions .button{padding:11px 7px;min-height:56px;font-size:16px;line-height:1.35}.card-actions .arrow{display:none}.garments-note{padding-block:60px}.garments-note p br{display:none}.study{padding-block:70px}.study-layout{grid-template-columns:1fr;gap:28px}.study-controls>p:first-child{font-size:18px}.study-controls .button{width:100%}.view-options{gap:8px}.view-options button{padding-inline:10px}.study-result-actions{gap:24px}.order-section{padding-top:80px;padding-bottom:45px}.order-heading h2,.contacts h2{font-size:34px;letter-spacing:0}.order-heading p{margin-bottom:28px}.field label{font-size:18px}.field label span{font-size:14px}.field input,.field textarea{padding:14px 12px;font-size:16px}.contacts{padding-top:55px;padding-bottom:75px}.contact-links{gap:20px;font-size:16px}.footer{padding-block:30px;flex-wrap:wrap;gap:18px;font-size:14px}.footer .text-link{flex-basis:100%;width:max-content;max-width:max-content}.archive-intro{padding-top:45px}#product-dialog{padding:18px;width:calc(100% - 20px);max-height:calc(100svh - 20px)}.dialog-close{margin-bottom:14px}.dialog-layout{grid-template-columns:1fr;gap:30px}.dialog-media{position:relative}.dialog-media>img{max-height:50svh;aspect-ratio:1;object-fit:contain}.dialog-info h2{font-size:28px;overflow-wrap:anywhere}.gallery-controls{gap:10px}.gallery-controls button{font-size:16px}.dialog-info .button{width:100%}.dialog-info #product-description{font-size:16px}.product-price{font-size:20px}}
 @media(max-width:370px){:root{--gutter:18px}.header{padding-inline:12px;gap:10px}.header .brand{flex-basis:104px}.brand img{width:104px}.header-actions{gap:8px}.button-contact{padding-inline:10px;font-size:16px}.button-contact .arrow{display:none}.menu-toggle{width:42px;height:44px;padding:9px}.header-compact .brand{flex-basis:120px}.header-compact .brand img{width:120px}.choice-card{min-height:710px}.choice-content{padding:36px 23px}.choice-content h2{font-size:29px;letter-spacing:7px}.carousel-card{flex-basis:84vw}.card-actions .button{padding-inline:5px}.gallery-controls{gap:8px}.gallery-controls button{font-size:16px;letter-spacing:-.6px}.gallery-controls span{font-size:14px;white-space:nowrap}.view-options{gap:7px}.view-options button{padding-inline:9px}.footer span{font-size:14px}.section-heading h2,h2{font-size:31px}}
-@media(max-height:500px) and (orientation:landscape){.portal,.page-hero{min-height:650px}.header{--header:64px}.choice-intro{padding-top:110px}.dive-in{margin-top:60px}.dialog-media>img{max-height:none}}
+@media(max-height:500px) and (orientation:landscape){.portal,.page-hero{min-height:650px}.header,.winter-snow{--header:64px}.choice-intro{padding-top:110px}.dive-in{margin-top:60px}.dialog-media>img{max-height:none}}
 @media(prefers-reduced-motion:reduce){html,.carousel-track{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.portal-media video,.scene-media img,.choice-image img,.choice-mark,.product-media img,.study-image-wrap img,.page-hero h1{transform:none!important}.product-media,.study-image-wrap{clip-path:none}.scene-light{display:none}}
 /* The supplied monochrome mark has a white raster ground. */
 .svg-filters{position:absolute;pointer-events:none;overflow:hidden}.brand img,img.choice-mark,.choice-mark img{filter:url(#brand-ink)}.choice-mark{height:auto}
@@ -90,7 +90,7 @@ input,select,textarea,.form-success{scroll-margin-top:calc(var(--header) + 24px)
 .archive-page .archive-intro p{max-width:none}
 /* Text uses an I-beam; every actionable control uses the familiar hand. */
 @media(hover:hover) and (pointer:fine){
- html,body{cursor:url('assets/cursor-crown-light.svg?v=20261216-winter2') 14 14,url('assets/cursor-crown-light.png?v=20261216-winter2') 14 14,crosshair}
+ html,body{cursor:url('assets/cursor-crown-light.svg?v=20261216-winter3') 14 14,url('assets/cursor-crown-light.png?v=20261216-winter3') 14 14,crosshair}
  :is(p,h1,h2,h3,h4,h5,h6,li,dt,dd,blockquote,figcaption,label,legend,address,output,span,small,strong,em,b,i,abbr,time,pre,code),:is(p,h1,h2,h3,h4,h5,h6,li,dt,dd,blockquote,figcaption,label,legend,address,output,span,small,strong,em,b,i,abbr,time,pre,code) *{cursor:text}
  a,a *,button,button *,[role=button],[role=button] *,[role=link],[role=link] *,summary,summary *{cursor:pointer!important}
  button:disabled,button:disabled *{cursor:default!important}
@@ -186,11 +186,21 @@ body:not(.entry-page) .brand::after, .choice-mark::after {
   user-select: none;
   -webkit-user-select: none;
 }
+/* Keep the snow above the black page background, below all page content. */
+body:not(.entry-page) { isolation: isolate }
 .winter-snow {
   position: fixed;
-  height: 100%;
-  height: 100lvh; /* Keep the same field as mobile browser controls slide away. */
-  z-index: 31;
+  top: var(--header);
+  height: calc(100% - var(--header));
+  height: calc(100lvh - var(--header)); /* Stable as mobile browser controls slide away. */
+  z-index: -1;
+}
+/* Keep flakes out of the spaces between letters, too. Leave the gutters open. */
+:where(.about-text, .archive-intro, .catalog-section, .order-section, .contacts)
+  :is(h2, h3, p, label, .field-error, .carousel-controls),
+.contact-links > a:not(.button),
+.footer > :is(a, span, .route-button) {
+  background-color: #000;
 }
 .choice-intro .winter-lights { top: calc(var(--header) - 10px) }
 .winter-lights { height: 74px; overflow: hidden }
@@ -214,7 +224,7 @@ body:not(.entry-page) .brand::after, .choice-mark::after {
   position: absolute;
   inset: auto 0 0;
   height: var(--bank-height);
-  background: url("assets/winter/drifts.svg?v=20261216-winter2") center bottom / 100% 100% no-repeat;
+  background: url("assets/winter/drifts.svg?v=20261216-winter3") center bottom / 100% 100% no-repeat;
   pointer-events: none;
 }
 .footer:has(.winter-lights) {

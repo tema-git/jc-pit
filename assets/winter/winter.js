@@ -41,6 +41,7 @@
             <g transform="translate(0 ${drop})">
               <rect x="-1.75" y="-2.5" width="3.5" height="3.5" rx=".8" fill="#a7adb2"/>
               <g class="bulb" style="animation-delay:${phase}s;animation-duration:${4.8 + lamp % 4}s">
+                <ellipse cy="5" rx="${compact ? 27 : 34}" ry="20" opacity=".21" fill="url(#winter-${glow})"/>
                 <circle cy="4" r="16" fill="url(#winter-${glow})"/>
                 <path d="M-1.4 0H1.4Q3.8 6 0 8Q-3.8 6-1.4 0" fill="${glow === 'silver' ? '#eff7ff' : '#ffefd9'}"/>
                 <ellipse cy="3.5" rx=".9" ry="2.7" fill="white"/>
@@ -68,7 +69,7 @@
   canvas.setAttribute('aria-hidden', 'true');
   const context = canvas.getContext('2d');
   if (!context) return;
-  // One viewport-sized layer, even on the long archive. Native dialogs stay above it.
+  // CSS reserves the header and paints this fixed layer behind the page content.
   document.body.append(canvas);
 
   function flakeSprite(soft) {
