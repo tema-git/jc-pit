@@ -124,7 +124,7 @@
       if (!crown.hidden) crown.style.transform = `translate3d(${pointer.x - 14}px,${pointer.y - 14}px,0)`;
     };
     crown.addEventListener('load', () => { ready = true; sync(); }, { once: true });
-    crown.src = 'assets/cursor-crown-light.svg?v=20261216-winter4';
+    crown.src = 'assets/cursor-crown-light.svg?v=20261222-jacket1';
     document.body.append(crown);
     document.addEventListener('pointermove', (event) => {
       if (event.pointerType !== 'mouse') return hide();

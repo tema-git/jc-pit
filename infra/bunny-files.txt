@@ -581,3 +581,12 @@ assets/winter/drifts.svg
 assets/winter/mark.js
 assets/winter/snowcaps.svg
 assets/winter/winter.js
+assets/catalog-nubuck-jacket-5168.webp
+assets/catalog-nubuck-jacket-5168-800.webp
+assets/catalog-nubuck-jacket-5171.webp
+assets/catalog-nubuck-jacket-5171-800.webp
+assets/catalog-nubuck-jacket-5172.webp
+assets/catalog-nubuck-jacket-5173.webp
+assets/catalog-nubuck-jacket-5174.webp
+assets/catalog-nubuck-jacket-5175.webp
+assets/catalog-nubuck-jacket-5177.webp

@@ -89,7 +89,7 @@ async function testForm(page, activate) {
 async function testCatalog(page, activate) {
   await load(page, 'catalog.html');
   assert.equal(await page.locator('.page-hero img').getAttribute('src'), 'assets/forest-flowers.webp');
-  for (const [id, price] of [['boot-installation', ''], ['mules', '60 000 ₽'], ['belt', '20 000 ₽'], ['chain-bag', '120 000 ₽']]) {
+  for (const [id, price] of [['boot-installation', ''], ['mules', '60 000 ₽'], ['belt', '20 000 ₽'], ['chain-bag', '120 000 ₽'], ['nubuck-jacket', 'От 45 000 ₽']]) {
     await activate(page.locator('[data-product="' + id + '"]'));
     const details = page.locator('#product-dialog[open]');
     await details.waitFor();
@@ -103,6 +103,18 @@ async function testCatalog(page, activate) {
     if (id === 'boot-installation') {
       assert.equal(await links.getAttribute('href'), 'https://t.me/lamodegalerie');
       assert.equal(await links.getAttribute('target'), '_blank');
+    }
+    if (id === 'nubuck-jacket') {
+      assert.equal(await page.locator('#garments [data-product="nubuck-jacket"]').count(), 1);
+      assert.equal(await details.locator('#product-title').textContent(), 'Куртка');
+      const frames = ['5168', '5171', '5172', '5173', '5174', '5175', '5177'];
+      for (const [i, frame] of frames.entries()) {
+        if (i) await activate(details.locator(i === 1 ? '#product-photo-next' : '#product-next'));
+        await decodedImage(page, '#product-image', 'assets/catalog-nubuck-jacket-' + frame + '.webp');
+        assert.equal(await details.locator('#product-image-counter').textContent(), (i + 1) + ' / 7');
+      }
+      await activate(details.locator('#product-next'));
+      await decodedImage(page, '#product-image', item.images[0]);
     }
     assert.ok(await details.evaluate(element => element.scrollWidth <= element.clientWidth), 'Product copy overflows the dialog');
     await activate(details.locator('[data-close-dialog]'));

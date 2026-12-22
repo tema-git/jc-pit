@@ -1,5 +1,23 @@
 [
   {
+    "id": "nubuck-jacket",
+    "name": "Куртка",
+    "displayName": "Куртка",
+    "category": "garments",
+    "price": "От 45 000 ₽",
+    "description": "Три детали. Шесть швов. Одна молния.\n\nНатуральный нубук, толщина 1,2–1,4 миллиметра, растительное дубление.\n\nБез подкладки и промежуточных материалов. Голый материал, определяющий геометрию и характер посадки изделия.\n\nДоступно в любом сырье и цветовом решении.",
+    "images": [
+      "assets/catalog-nubuck-jacket-5168.webp",
+      "assets/catalog-nubuck-jacket-5171.webp",
+      "assets/catalog-nubuck-jacket-5172.webp",
+      "assets/catalog-nubuck-jacket-5173.webp",
+      "assets/catalog-nubuck-jacket-5174.webp",
+      "assets/catalog-nubuck-jacket-5175.webp",
+      "assets/catalog-nubuck-jacket-5177.webp"
+    ],
+    "preserveImageRatio": true
+  },
+  {
     "id": "backzip-2026",
     "name": "Бэкзипы",
     "displayName": "Бэкзипы",
